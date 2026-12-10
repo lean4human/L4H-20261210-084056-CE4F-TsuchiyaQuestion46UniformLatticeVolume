@@ -24,6 +24,30 @@
           "value": "该问题要求一个关于 $b+1$ 的线性体积上界，对指数 $k$ 和维数一致。例 4.5 在原题的参数范围内实现体积 $4(b+1)$。"
         }
       },
+      "review": {
+        "boundary_cases": "The cutoffs include k=2 and b=2. The two exponents remain distinct. Lower ambient rank is handled by intrinsic affine-lattice coordinates, and d=0 cannot realize the required degree.",
+        "correspondence": {
+          "conclusion": "There exists a positive real c such that all the admissible normalized volumes are at most c(b+1), with a common witness across all dimensions and parameters.",
+          "correspondence": "README.md lines 5 and 13 record the question and definitions. Target.lean lines 6–32 implement the objects, and lines 35–42 put the witness before the universal parameters and give the consequent.",
+          "definitions": "Use the intrinsic affine lattice, full-dimensional integral convex hulls, the formal numerator of the dilate-counting series and the standard-simplex measure ratio.",
+          "hypotheses": "Each real carrier is the convex hull of finite integral generators spanning the full affine space. Its h-star series has the specified constant term, coefficients and degrees with a≥1, b≥2 and k≥2.",
+          "reviewer": "site-review-WWV4d5VYWvkEXfP2H5C0okkusN_D1XJ4JU1IBHecDxc",
+          "scope": "The audit covers the existence question in §4. Remark 1.4 and the text after Example 4.5 discuss sharper extremal questions. The frozen proposition asks only for a uniform linear estimate.",
+          "source_statement": "Question 4.6 in §4 of arXiv:2610.35287v1, p. 16, asks for one absolute positive c for all lattice polytopes with the stated numerator and cutoffs."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines all problem-specific objects directly. The separately prepared affirmative proof uses the fixed TrureTuring declaration and is subject to repository CI.",
+        "domains": "Dimension and constrained integer parameters use naturals. Coordinates range over integer or real vectors indexed by Fin d. Formal coefficients use integers, and the volume and positive witness use reals.",
+        "evidence": {
+          "audit_sha256": "8f6198c086d1a86022acc52bbd81561582182893cab7126da71b9f76e822f264",
+          "owner_pull_request": 1,
+          "proposal_sha256": "54067b036a903b131bf2d72b979b6af005d7381fb1bee8a41fd70b691437b778"
+        },
+        "nonvacuity": "Example 4.5 gives a (3k−1)-dimensional simplex with middle coefficient 3b+3 and volume 4(b+1) for every b,k≥2. At b=k=2 this has dimension five and volume twelve.",
+        "preparer": "site-publication-66d19cc9c0a1948514fbe5ffeb900fb490e5dd14",
+        "reviewer": "site-review-WWV4d5VYWvkEXfP2H5C0okkusN_D1XJ4JU1IBHecDxc",
+        "source_sha256": "c5e3e13b587e528367d06027f1ad8eb774f8a7e348edd3dff53e598738847a6c",
+        "target_digest": "8e221dc84d763f922a019d7ed4c59ddb373eef0e7478dc6de47427b271ec76fe"
+      },
       "source": {
         "authors": [
           "Akiyoshi Tsuchiya"
@@ -34,7 +58,7 @@
         "revision": "66d19cc9c0a1948514fbe5ffeb900fb490e5dd14",
         "sha256": "c5e3e13b587e528367d06027f1ad8eb774f8a7e348edd3dff53e598738847a6c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e221dc84d763f922a019d7ed4c59ddb373eef0e7478dc6de47427b271ec76fe"
     }
   }
