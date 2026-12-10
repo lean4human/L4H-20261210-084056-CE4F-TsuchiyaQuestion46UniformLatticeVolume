@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The comparison includes b=2 and k=2. Allowing a witness selected for an individual b or k would change the quantifier order.",
+      "clause": "absolute-constant",
+      "conclusion": "A single positive multiplier of b+1 must bound all eligible normalized volumes, as required in the paragraph after Question 4.6.",
+      "definitions": "Lean uses real scalars for c and for normalized volume, with the leading strict positivity condition interpreted in the real order.",
+      "dependencies": "The target imports Mathlib and uses the real order and the geometric definitions supplied directly in Target.lean.",
+      "hypotheses": "The witness may be chosen once. Each subsequent polytope and parameter tuple must satisfy the affine-span, lower-bound and numerator hypotheses.",
+      "nonvacuity": "Example 4.5 supplies admissible inputs for every b,k at least two and forces every universal witness to be at least four.",
+      "quantifiers": "Existential quantification over a real c precedes universal quantification over the dimension, lattice polytope and trinomial parameters.",
+      "scope_and_credit": "Tsuchiya asks the existence question in version 1, p. 16. The TrureTuring declaration is later proof evidence for c=14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty or lower-dimensional hulls cannot satisfy the input conditions in a positive ambient dimension. Intrinsic lattice coordinates allow polytopes originally presented in a larger space.",
+      "clause": "lattice-polytope",
+      "conclusion": "Each admissible lattice polytope receives the same bound. Repeated representations with different finite generating sets have the same carrier and bound.",
+      "definitions": "Coordinatewise coercion embeds Fin d → ℤ in Fin d → ℝ. The carrier is the real convex hull of the image, and affineSpan equal to top means full dimension.",
+      "dependencies": "The integer affine lattice of a polytope has a basis after choosing a vertex as origin. Under this identification lattice-counting and normalized volume agree in intrinsic coordinates.",
+      "hypotheses": "The source takes P to be d-dimensional in its lattice coordinates. A finite integer generating set and the full affine-span condition encode precisely that domain.",
+      "nonvacuity": "For b=k=2, Example 4.5 supplies a five-dimensional lattice simplex with a=9 and volume 12. It has integral generators that affinely span its coordinate space.",
+      "quantifiers": "Lean ranges over each natural dimension and each finite set of lattice generators after the common constant is chosen.",
+      "scope_and_credit": "The frozen carrier implements the setting on p. 1 and the lattice polytope in Question 4.6. The use of simplex structure in a proof is a consequence of h-star, as explained on p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum begins at m=0, where the dilate of a nonempty polytope is the singleton origin. The denominator has constant term one and is invertible as a formal series.",
+      "clause": "ehrhart-numerator",
+      "conclusion": "The integer power series defined in Lean is the left-side numerator of the trinomial equality. Its equality is coefficientwise as for the polynomial in the source.",
+      "definitions": "The coefficient counts integral coordinate vectors in the real dilate of P. Multiplication by (1-X)^(d+1) gives the numerator of the source series.",
+      "dependencies": "The definitions use Nat.card of the lattice-point subtype, PowerSeries.mk and formal-series multiplication over the integers. The Ehrhart series description is on p. 1.",
+      "hypotheses": "A full-dimensional bounded finite convex hull makes each dilate count finite, and the exponent d+1 uses the intrinsic dimension.",
+      "nonvacuity": "The resulting series construction applies to the simplex family in Example 4.5, whose stated numerators realize both prescribed positive nonconstant terms.",
+      "quantifiers": "The defining series ranges over every natural dilate m, and the numerator is computed separately for each admissible P in dimension d.",
+      "scope_and_credit": "Tsuchiya records the standard Ehrhart numerator convention in §1, citing Beck and Robins. The target follows that convention with X as the formal indeterminate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source excludes b=1, which has unbounded examples as k varies, and excludes k=1 from Question 4.6. Both exclusions are reflected in the Lean hypotheses.",
+      "clause": "integer-parameters",
+      "conclusion": "Every admissible tuple enters the same universal estimate with the right side using b. The result requires the polynomial equality in addition to these three inequalities.",
+      "definitions": "The integer coefficient conditions and nonnegative degrees allow the three paper integers to be represented as naturals and cast when used in the series or volume.",
+      "dependencies": "Lean casts coefficients to the integers for PowerSeries.C and casts b to the reals in the final estimate. These casts preserve the natural parameter values.",
+      "hypotheses": "The three inequalities are exactly a at least one, b at least two and k at least two. Equality at each threshold is allowed.",
+      "nonvacuity": "The simplex family in Example 4.5 realizes b=2 and k=2 simultaneously. Its middle coefficient a=3b+3 satisfies the stated a hypothesis.",
+      "quantifiers": "For every dimension and polytope, the target quantifies jointly over all three natural numbers a, b and k before the conditional conclusion.",
+      "scope_and_credit": "Question 4.6 supplies all three cutoffs on p. 16. The wider disjunctive parameter range belongs to the later upstream theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=2 the nonconstant terms have degrees two and four. The source observation that the linear coefficient vanishes therefore also holds at the endpoint.",
+      "clause": "trinomial-shape",
+      "conclusion": "Precisely the given numerator shape triggers the conditional volume comparison. Its coefficients have the required values and all other coefficients vanish.",
+      "definitions": "The unit series and two integer coefficient monomials match the three source terms. Lean writes the degree two times k as the natural product 2 * k.",
+      "dependencies": "PowerSeries.C embeds integer coefficients and PowerSeries.X represents t, so the target expresses exact equality of the numerator without choosing particular evaluations.",
+      "hypotheses": "Both coefficients are positive in the source range and k is at least two, so degrees zero, k and 2k are distinct and there are no other terms.",
+      "nonvacuity": "At b=k=2, Example 4.5 gives h-star equal to one plus nine times t squared plus two times t to the fourth power.",
+      "quantifiers": "This equality is a hypothesis for each choice of P and a,b,k in the universal quantifiers, all of which follow the absolute constant.",
+      "scope_and_credit": "The boundary exponent relation is part of Question 4.6. The strictly interior range k<ell<2k mentioned in Remark 1.4 is a distinct problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For dimension zero the standard simplex is a point with zero-dimensional volume one. A positive coefficient at 2k with degree at most d precludes a dimension-zero input to this question.",
+      "clause": "normalized-volume",
+      "conclusion": "The inequality bounds normalized volume in exactly the convention vol(P)=h_P^*(1) from §1. Evaluating the stated trinomial at one gives 1+a+b.",
+      "definitions": "The standard simplex is the convex hull of zero and the d coordinate unit vectors. It has Lebesgue volume 1/d!, so the ratio gives precisely the normalization on p. 1.",
+      "dependencies": "The ratio uses Mathlib Lebesgue measure on the coordinate space and the standard simplex. It agrees with d! scaling by the standard simplex volume formula.",
+      "hypotheses": "The coordinates use the whole affine lattice and the standard simplex denominator is positive and finite. The finite convex hull has finite measure as required for toReal.",
+      "nonvacuity": "The example simplex at b=k=2 has Euclidean volume 12/5! in lattice coordinates, hence the normalization gives the reported volume twelve.",
+      "quantifiers": "The volume normalization uses the dimension of each P and produces one real number for each admissible polytope in the universal assertion.",
+      "scope_and_credit": "The normalization is given explicitly by Tsuchiya on p. 1. TrureTuring additionally proves the exact volume in the cited theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Example 4.5 puts the necessary witness at or above four. The target preserves the weak upper bound and the existential quantifier over c.",
+      "clause": "uniform-linear-bound",
+      "conclusion": "The source and the Lean claim both use a weak upper bound by c times b+1. They ask for existence of such a witness with no prescribed value.",
+      "definitions": "The left side is the normalized volume of the convex carrier, and the right side is multiplication by the affine expression b+1 in the real numbers.",
+      "dependencies": "The upper-bound component of the fixed upstream theorem takes the left branches of the k and b disjunctions and supplies c=14 for all admissible inputs.",
+      "hypotheses": "The volume comparison is conditional on the full affine span, the three numerical thresholds, and the exact trinomial numerator.",
+      "nonvacuity": "The Example 4.5 volume equals 4(b+1) throughout the source range, so the asserted estimate concerns a genuine family of polytopes.",
+      "quantifiers": "The inequality is inside all universal quantifiers and uses the very same real c chosen before d, P, a, b and k.",
+      "scope_and_credit": "Tsuchiya’s Theorem 1.2 has a factor depending on k, and Proposition 4.3 has a bound nonlinear in b. The independent TrureTuring proof resolves the existence question as posed.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "54067b036a903b131bf2d72b979b6af005d7381fb1bee8a41fd70b691437b778",
+  "repository": "lean4human/L4H-20261210-084056-CE4F-TsuchiyaQuestion46UniformLatticeVolume",
+  "reviewer_operation": "site-review-WWV4d5VYWvkEXfP2H5C0okkusN_D1XJ4JU1IBHecDxc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared arXiv:2610.35287v1 pp. 1 and 16 with the exact frozen README and Target, checking the affine-lattice domain, Ehrhart numerator, integer parameters and degree cutoffs, normalized volume and the existential-universal order of the bound. Example 4.5 on p. 15 supplies admissible examples and the lower constraint on the witness. Every mathematical requirement in Question 4.6 appears in the clauses below. The fixed target preserves the affirmative existence proposition.",
+  "source_digest": "c5e3e13b587e528367d06027f1ad8eb774f8a7e348edd3dff53e598738847a6c",
+  "target_id": "proposition"
+}

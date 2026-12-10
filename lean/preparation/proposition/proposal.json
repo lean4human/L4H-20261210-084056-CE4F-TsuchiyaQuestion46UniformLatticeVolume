@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an absolute real constant $c>0$ such that every lattice polytope $P$",
+      "id": "absolute-constant",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧\n    ∀ (d : ℕ) (vertices : Finset (Fin d → ℤ)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In its affine-lattice coordinates, a $d$-dimensional lattice polytope $P$ is the full-dimensional convex hull of finitely many points in $\\mathbb{Z}^d$.",
+      "id": "lattice-polytope",
+      "lean_fragment": "∀ (d : ℕ) (vertices : Finset (Fin d → ℤ)),\n      affineSpan ℝ (Tsuchiya46.realGenerators vertices) = ⊤ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its Ehrhart $h^*$-polynomial is the numerator of $\\sum_{m\\ge 0}|mP\\cap\\mathbb{Z}^d|t^m=h_P^*(t)/(1-t)^{d+1}$.",
+      "id": "ehrhart-numerator",
+      "lean_fragment": "noncomputable def Tsuchiya46.hStar {d : ℕ} (P : Set (Fin d → ℝ)) : PowerSeries ℤ :=\n  (PowerSeries.mk fun m => (Tsuchiya46.ehrhartCount P m : ℤ)) * (1 - X) ^ (d + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $a,b,k$ are integers satisfying $a\\ge 1$, $b\\ge 2$ and $k\\ge 2$",
+      "id": "integer-parameters",
+      "lean_fragment": "∀ (a b k : ℕ), 1 ≤ a → 2 ≤ b → 2 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$h_P^*(t)=1+at^k+bt^{2k}$",
+      "id": "trinomial-shape",
+      "lean_fragment": "Tsuchiya46.hStar (Tsuchiya46.carrier vertices) =\n          1 + C (a : ℤ) * X ^ k + C (b : ℤ) * X ^ (2 * k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its normalized volume is $d!$ times its Euclidean volume in these coordinates.",
+      "id": "normalized-volume",
+      "lean_fragment": "noncomputable def Tsuchiya46.normalizedVolume {d : ℕ} (P : Set (Fin d → ℝ)) : ℝ :=\n  (volume P).toReal / (volume (Tsuchiya46.standardSimplex d)).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has normalized volume $\\operatorname{vol}(P)\\le c(b+1)$?",
+      "id": "uniform-linear-bound",
+      "lean_fragment": "Tsuchiya46.normalizedVolume (Tsuchiya46.carrier vertices) ≤ c * ((b : ℝ) + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-66d19cc9c0a1948514fbe5ffeb900fb490e5dd14",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses a single positive real witness for every matching Ehrhart numerator in every affine-lattice dimension. Example 4.5 forces the witness to be at least four. The fixed upstream Lean theorem supplies fourteen.",
+      "credit": "Akiyoshi Tsuchiya posed Question 4.6 in arXiv:2610.35287v1, §4, p. 16. Tsuchiya gives the lower-bound family in Example 4.5. The formal answer with witness fourteen is credited to TrureTuring at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Tsuchiya’s Theorem 1.2 bounds the normalized volume by a term that depends on k. Proposition 4.3 removes dependence on k at the cost of a bound that grows faster than linearly in b.",
+      "statement": "Does there exist an absolute real constant $c>0$ such that every lattice polytope $P$ with Ehrhart $h^*$-polynomial $h_P^*(t)=1+at^k+bt^{2k}$, where $a,b,k$ are integers satisfying $a\\ge 1$, $b\\ge 2$ and $k\\ge 2$, has normalized volume $\\operatorname{vol}(P)\\le c(b+1)$?",
+      "title": "Tsuchiya’s Question 4.6 on a uniform volume bound for lattice polytopes"
+    },
+    "zh": {
+      "contribution": "冻结命题要求一个正实数常数统一控制所有维数及合格的 Ehrhart 三项式。例 4.5 迫使该常数至少为四，固定的上游 Lean 定理给出常数十四。",
+      "credit": "Akiyoshi Tsuchiya 在 arXiv:2610.35287v1 第 4 节第 16 页提出问题 4.6，并在例 4.5 给出下界族。常数十四的形式化解答归功于固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 TrureTuring 项目。",
+      "motivation": "Tsuchiya 的定理 1.2 给出依赖指数 k 的归一化体积上界。命题 4.3 给出了只依赖 b 的上界，但其随 b 的增长快于线性。原题询问能否同时得到这两种约束。",
+      "statement": "是否存在一个绝对实常数 $c>0$，使得任意 Ehrhart $h^*$ 多项式为 $h_P^*(t)=1+at^k+bt^{2k}$ 的格多面体 $P$，在整数参数 $a,b,k$ 满足 $a\\ge 1$、$b\\ge 2$、$k\\ge 2$ 时，都有归一化体积 $\\operatorname{vol}(P)\\le c(b+1)$？",
+      "title": "Tsuchiya 问题 4.6 中格多面体归一化体积的一致线性上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084056-CE4F-TsuchiyaQuestion46UniformLatticeVolume",
+  "review_scope": {
+    "boundary_cases": "The cutoffs include k=2 and b=2. The two exponents remain distinct. Lower ambient rank is handled by intrinsic affine-lattice coordinates, and d=0 cannot realize the required degree.",
+    "correspondence": {
+      "conclusion": "There exists a positive real c such that all the admissible normalized volumes are at most c(b+1), with a common witness across all dimensions and parameters.",
+      "correspondence": "README.md lines 5 and 13 record the question and definitions. Target.lean lines 6–32 implement the objects, and lines 35–42 put the witness before the universal parameters and give the consequent.",
+      "definitions": "Use the intrinsic affine lattice, full-dimensional integral convex hulls, the formal numerator of the dilate-counting series and the standard-simplex measure ratio.",
+      "hypotheses": "Each real carrier is the convex hull of finite integral generators spanning the full affine space. Its h-star series has the specified constant term, coefficients and degrees with a≥1, b≥2 and k≥2.",
+      "reviewer": "site-review-WWV4d5VYWvkEXfP2H5C0okkusN_D1XJ4JU1IBHecDxc",
+      "scope": "The audit covers the existence question in §4. Remark 1.4 and the text after Example 4.5 discuss sharper extremal questions. The frozen proposition asks only for a uniform linear estimate.",
+      "source_statement": "Question 4.6 in §4 of arXiv:2610.35287v1, p. 16, asks for one absolute positive c for all lattice polytopes with the stated numerator and cutoffs."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines all problem-specific objects directly. The separately prepared affirmative proof uses the fixed TrureTuring declaration and is subject to repository CI.",
+    "domains": "Dimension and constrained integer parameters use naturals. Coordinates range over integer or real vectors indexed by Fin d. Formal coefficients use integers, and the volume and positive witness use reals.",
+    "nonvacuity": "Example 4.5 gives a (3k−1)-dimensional simplex with middle coefficient 3b+3 and volume 4(b+1) for every b,k≥2. At b=k=2 this has dimension five and volume twelve.",
+    "preparer": "site-publication-66d19cc9c0a1948514fbe5ffeb900fb490e5dd14",
+    "reviewer": "site-review-WWV4d5VYWvkEXfP2H5C0okkusN_D1XJ4JU1IBHecDxc",
+    "source_sha256": "c5e3e13b587e528367d06027f1ad8eb774f8a7e348edd3dff53e598738847a6c",
+    "target_digest": "8e221dc84d763f922a019d7ed4c59ddb373eef0e7478dc6de47427b271ec76fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Akiyoshi Tsuchiya"
+    ],
+    "locator": "§4, Question 4.6, p. 16 (printed and PDF page).",
+    "path": "README.md",
+    "prior_credit": "Tsuchiya’s Proposition 4.3 gives a bound in terms of b alone, and Example 4.5 forces c ≥ 4. The cited TrureTuring Lean declaration answers Question 4.6 with c = 14.",
+    "revision": "66d19cc9c0a1948514fbe5ffeb900fb490e5dd14",
+    "sha256": "c5e3e13b587e528367d06027f1ad8eb774f8a7e348edd3dff53e598738847a6c"
+  },
+  "source_digest": "c5e3e13b587e528367d06027f1ad8eb774f8a7e348edd3dff53e598738847a6c",
+  "sources": {
+    "README.md": {
+      "sha256": "c5e3e13b587e528367d06027f1ad8eb774f8a7e348edd3dff53e598738847a6c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory PowerSeries\nopen scoped Pointwise\n\nnoncomputable def Tsuchiya46.realPoint {d : ℕ} (z : Fin d → ℤ) : Fin d → ℝ :=\n  fun i => (z i : ℝ)\n\nnoncomputable def Tsuchiya46.realGenerators {d : ℕ} (vertices : Finset (Fin d → ℤ)) :\n    Set (Fin d → ℝ) :=\n  Tsuchiya46.realPoint '' (vertices : Set (Fin d → ℤ))\n\nnoncomputable def Tsuchiya46.carrier {d : ℕ} (vertices : Finset (Fin d → ℤ)) :\n    Set (Fin d → ℝ) :=\n  convexHull ℝ (Tsuchiya46.realGenerators vertices)\n\nnoncomputable def Tsuchiya46.ehrhartCount {d : ℕ} (P : Set (Fin d → ℝ)) (m : ℕ) : ℕ :=\n  Nat.card {z : Fin d → ℤ // Tsuchiya46.realPoint z ∈ (m : ℝ) • P}\n\n/-- The numerator of the Ehrhart series of a full-dimensional lattice polytope. -/\nnoncomputable def Tsuchiya46.hStar {d : ℕ} (P : Set (Fin d → ℝ)) : PowerSeries ℤ :=\n  (PowerSeries.mk fun m => (Tsuchiya46.ehrhartCount P m : ℤ)) * (1 - X) ^ (d + 1)\n\nnoncomputable def Tsuchiya46.standardPoints (d : ℕ) : Fin (d + 1) → (Fin d → ℝ) :=\n  Fin.cases 0 (fun i => Pi.single i 1)\n\nnoncomputable def Tsuchiya46.standardSimplex (d : ℕ) : Set (Fin d → ℝ) :=\n  convexHull ℝ (Set.range (Tsuchiya46.standardPoints d))\n\n/-- Volume in affine-lattice coordinates, normalized by the standard lattice simplex. -/\nnoncomputable def Tsuchiya46.normalizedVolume {d : ℕ} (P : Set (Fin d → ℝ)) : ℝ :=\n  (volume P).toReal / (volume (Tsuchiya46.standardSimplex d)).toReal\n\n/-- Tsuchiya's Question 4.6 in arXiv:2610.35287v1, p. 16. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    ∀ (d : ℕ) (vertices : Finset (Fin d → ℤ)),\n      affineSpan ℝ (Tsuchiya46.realGenerators vertices) = ⊤ →\n      ∀ (a b k : ℕ), 1 ≤ a → 2 ≤ b → 2 ≤ k →\n        Tsuchiya46.hStar (Tsuchiya46.carrier vertices) =\n          1 + C (a : ℤ) * X ^ k + C (b : ℤ) * X ^ (2 * k) →\n        Tsuchiya46.normalizedVolume (Tsuchiya46.carrier vertices) ≤ c * ((b : ℝ) + 1)\n",
+    "state": "preparing",
+    "target_digest": "8e221dc84d763f922a019d7ed4c59ddb373eef0e7478dc6de47427b271ec76fe"
+  },
+  "target_id": "proposition"
+}
