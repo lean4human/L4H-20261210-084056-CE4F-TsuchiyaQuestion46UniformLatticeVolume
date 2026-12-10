@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084056-CE4F-TsuchiyaQuestion46UniformLatticeVolume",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist an absolute real constant $c>0$ such that every lattice polytope $P$ with Ehrhart $h^*$-polynomial $h_P^*(t)=1+at^k+bt^{2k}$, where $a,b,k$ are integers satisfying $a\\ge 1$, $b\\ge 2$ and $k\\ge 2$, has normalized volume $\\operatorname{vol}(P)\\le c(b+1)$?",
+          "title": "Tsuchiya’s Question 4.6 on a uniform volume bound for lattice polytopes",
+          "value": "The question asks for one volume bound linear in $b+1$, uniform in the exponent $k$ and the dimension. Example 4.5 attains volume $4(b+1)$ throughout the question’s parameter range."
+        },
+        "zh": {
+          "statement": "是否存在一个绝对实常数 $c>0$，使得任意 Ehrhart $h^*$ 多项式为 $h_P^*(t)=1+at^k+bt^{2k}$ 的格多面体 $P$，在整数参数 $a,b,k$ 满足 $a\\ge 1$、$b\\ge 2$、$k\\ge 2$ 时，都有归一化体积 $\\operatorname{vol}(P)\\le c(b+1)$？",
+          "title": "Tsuchiya 问题 4.6 中格多面体归一化体积的一致线性上界",
+          "value": "该问题要求一个关于 $b+1$ 的线性体积上界，对指数 $k$ 和维数一致。例 4.5 在原题的参数范围内实现体积 $4(b+1)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Akiyoshi Tsuchiya"
+        ],
+        "locator": "§4, Question 4.6, p. 16 (printed and PDF page).",
+        "path": "README.md",
+        "prior_credit": "Tsuchiya’s Proposition 4.3 gives a bound in terms of b alone, and Example 4.5 forces c ≥ 4. The cited TrureTuring Lean declaration answers Question 4.6 with c = 14.",
+        "revision": "66d19cc9c0a1948514fbe5ffeb900fb490e5dd14",
+        "sha256": "c5e3e13b587e528367d06027f1ad8eb774f8a7e348edd3dff53e598738847a6c"
+      },
+      "state": "preparing",
+      "target_digest": "8e221dc84d763f922a019d7ed4c59ddb373eef0e7478dc6de47427b271ec76fe"
+    }
+  }
 }
